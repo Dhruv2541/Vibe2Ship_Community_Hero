@@ -1,0 +1,188 @@
+/* ─── Map Container ────────────────────────────────────────── */
+.map-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  flex: 1;
+}
+
+.map-leaflet {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Hint Bar */
+.map-hint {
+  position: absolute;
+  bottom: var(--space-6);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 500;
+  background: var(--color-bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--color-border);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  box-shadow: var(--shadow-lg);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Cluster Icons */
+.custom-cluster {
+  background: transparent !important;
+  border: none !important;
+}
+
+.cluster-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: white;
+  font-weight: 700;
+  font-family: var(--font-body);
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition-fast);
+}
+
+.cluster-icon:hover {
+  transform: scale(1.1);
+}
+
+.cluster-icon--small {
+  width: 36px;
+  height: 36px;
+  font-size: var(--text-sm);
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+}
+
+.cluster-icon--medium {
+  width: 44px;
+  height: 44px;
+  font-size: var(--text-base);
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+}
+
+.cluster-icon--large {
+  width: 52px;
+  height: 52px;
+  font-size: var(--text-lg);
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* ─── Custom Marker ────────────────────────────────────────── */
+.issue-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: var(--shadow-md);
+  transition: transform 200ms ease;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.issue-marker:hover {
+  transform: rotate(-45deg) scale(1.2);
+}
+
+.issue-marker span {
+  transform: rotate(45deg);
+  font-size: 14px;
+  line-height: 1;
+}
+
+/* ─── Popup ────────────────────────────────────────────────── */
+.issue-popup {
+  min-width: 240px;
+  max-width: 300px;
+}
+
+.issue-popup-header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.issue-popup-cat-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.issue-popup h3 {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  margin-bottom: 2px;
+}
+
+.issue-popup-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.issue-popup-desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.issue-popup-thumb {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+}
+
+.issue-popup-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.issue-popup-votes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-primary-400);
+}
+
+.issue-popup-severity {
+  display: flex;
+  gap: 2px;
+}
+
+.severity-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-muted);
+}
+
+.severity-dot--active {
+  background: var(--color-warning-500);
+}

@@ -1,0 +1,38 @@
+# Version control
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.iml
+*.ipr
+*.iws
+
+# Build artifacts
+**/target/
+**/node_modules/
+**/dist/
+**/.gradle/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.dockerignore
+
+# Documentation
+*.md
+LICENSE
+
+# CI/CD
+cloudbuild.yaml
+service.yaml
