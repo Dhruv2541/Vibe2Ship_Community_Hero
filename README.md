@@ -188,9 +188,9 @@ Vibe2Ship_Community_Hero/
 
 ## 👤 Author
 
-**Vibe2Ship Project**
+**Project**
 Dhruv Padiya- Task: Community-Hero
 
 ## License
 
-MIT © Vibe2Ship
+MIT © Dhruv
