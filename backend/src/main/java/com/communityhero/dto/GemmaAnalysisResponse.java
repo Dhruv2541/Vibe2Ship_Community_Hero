@@ -4,7 +4,7 @@ import com.communityhero.model.IssueCategory;
 import lombok.*;
 
 /**
- * DTO representing the structured JSON response from Gemini AI
+ * DTO representing the structured JSON response from Gemma AI
  * after analyzing a civic issue report (text + optional image).
  */
 @Getter
@@ -12,7 +12,7 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class GeminiAnalysisResponse {
+public class GemmaAnalysisResponse {
 
     /** AI-suggested category based on description and image analysis */
     private IssueCategory suggestedCategory;

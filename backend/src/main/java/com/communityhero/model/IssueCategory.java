@@ -2,7 +2,7 @@ package com.communityhero.model;
 
 /**
  * Categories for civic issues reported by the community.
- * Gemini AI may also suggest a category during analysis.
+ * Gemma AI may also suggest a category during analysis.
  */
 public enum IssueCategory {
     POTHOLE,

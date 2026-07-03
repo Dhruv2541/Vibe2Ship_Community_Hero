@@ -40,10 +40,11 @@ spring:
       write-dates-as-timestamps: false
     default-property-inclusion: non_null
 
-# ─── Gemini AI Configuration ─────────────────────────────────
-gemini:
-  api-key: ${GEMINI_API_KEY:}
-  model: gemini-2.0-flash
+# ─── NVIDIA AI Configuration ─────────────────────────────────
+nvidia:
+  api-key: ${NVIDIA_API_KEY:}
+  base-url: ${NVIDIA_BASE_URL:https://integrate.api.nvidia.com/v1}
+  model: ${NVIDIA_MODEL:google/diffusiongemma-26b-a4b-it}
 
 # ─── Google Cloud Storage ────────────────────────────────────
 gcs:

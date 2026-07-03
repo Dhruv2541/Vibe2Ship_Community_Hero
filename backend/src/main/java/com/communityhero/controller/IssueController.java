@@ -5,7 +5,7 @@ import com.communityhero.dto.IssueResponse;
 import com.communityhero.model.IssueCategory;
 import com.communityhero.model.IssueStatus;
 import com.communityhero.service.IssueService;
-import com.communityhero.service.GeminiService;
+import com.communityhero.service.GemmaService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -29,7 +29,7 @@ import java.util.Map;
 public class IssueController {
 
     private final IssueService issueService;
-    private final GeminiService geminiService;
+    private final GemmaService gemmaService;
 
     /**
      * Create a new civic issue with optional image attachments.
@@ -113,7 +113,7 @@ public class IssueController {
         try {
             log.info("Received issue analysis request for image: {}, size: {} bytes",
                     image.getOriginalFilename(), image.getSize());
-            String jsonResult = geminiService.analyzeIssueRaw(image.getBytes(), image.getContentType());
+            String jsonResult = gemmaService.analyzeIssueRaw(image.getBytes(), image.getContentType());
             return ResponseEntity.ok(jsonResult);
         } catch (Exception e) {
             log.error("Failed to analyze image", e);

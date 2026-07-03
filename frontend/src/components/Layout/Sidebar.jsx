@@ -96,7 +96,7 @@ export default function Sidebar() {
         <div className="sidebar-footer">
           <div className="sidebar-footer-badge">
             <span className="sidebar-footer-dot" />
-            AI-Powered by Gemini
+            AI-Powered by Gemma
           </div>
           <p>Built for civic impact 🏙️</p>
         </div>

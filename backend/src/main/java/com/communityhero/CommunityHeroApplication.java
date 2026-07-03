@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  *
  * Entry point for the Spring Boot REST API.
  * Provides civic issue reporting, community verification,
- * and AI-powered analysis via Google Gemini.
+ * and AI-powered analysis via NVIDIA Gemma.
  */
 @SpringBootApplication
 public class CommunityHeroApplication {

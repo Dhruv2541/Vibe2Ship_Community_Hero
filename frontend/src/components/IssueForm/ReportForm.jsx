@@ -307,7 +307,7 @@ export default function ReportForm() {
             <div className="ai-result animate-scale-in">
               <div className="ai-result-header">
                 <Sparkles size={16} />
-                <span>Gemini AI Analysis</span>
+                <span>Gemma AI Analysis</span>
               </div>
               <p>{aiResult.summary}</p>
               <div className="ai-result-meta">
@@ -327,7 +327,7 @@ export default function ReportForm() {
             {isSubmitting ? (
               <>
                 <Loader2 size={18} className="spin" />
-                Analyzing with Gemini AI...
+                Analyzing with Gemma AI...
               </>
             ) : (
               <>

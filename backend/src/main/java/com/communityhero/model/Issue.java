@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * Core domain entity representing a civic issue reported by a community member.
- * Stores user-submitted data alongside AI-generated analysis from Gemini.
+ * Stores user-submitted data alongside AI-generated analysis from Gemma.
  */
 @Entity
 @Table(name = "issues", indexes = {
@@ -68,7 +68,7 @@ public class Issue {
     @Builder.Default
     private Integer upvoteCount = 0;
 
-    // ─── Gemini AI Analysis Fields ────────────────────────────────────
+    // ─── Gemma AI Analysis Fields ────────────────────────────────────
 
     /** AI-suggested category (may differ from user-selected) */
     @Enumerated(EnumType.STRING)

@@ -117,7 +117,7 @@ export default function UpvoteModule() {
         <div className="upvote-ai">
           <div className="upvote-ai-header">
             <Sparkles size={14} />
-            <span>Gemini AI Analysis</span>
+            <span>Gemma AI Analysis</span>
           </div>
           <p>{selectedIssue.aiSummary}</p>
           <div className="upvote-ai-chips">

@@ -1,6 +1,6 @@
 package com.communityhero.service;
 
-import com.communityhero.dto.GeminiAnalysisResponse;
+import com.communityhero.dto.GemmaAnalysisResponse;
 import com.communityhero.dto.IssueRequest;
 import com.communityhero.dto.IssueResponse;
 import com.communityhero.model.Issue;
@@ -31,7 +31,7 @@ public class IssueService {
     private final IssueRepository issueRepository;
     private final VoteRepository voteRepository;
     private final FileStorageService fileStorageService;
-    private final GeminiService geminiService;
+    private final GemmaService gemmaService;
 
     /**
      * Creates a new civic issue with optional image uploads and AI analysis.
@@ -39,7 +39,7 @@ public class IssueService {
      * Flow:
      * 1. Persist the Issue entity to get an ID
      * 2. Upload images to GCS using the issue ID as folder prefix
-     * 3. Send description + first image to Gemini for analysis
+     * 3. Send description + first image to Gemma for analysis
      * 4. Enrich the issue with AI results and image URLs
      * 5. Save and return the full response
      */
@@ -68,7 +68,7 @@ public class IssueService {
             log.info("Uploaded {} images for issue #{}", imageUrls.size(), issue.getId());
         }
 
-        // 3. Analyze with Gemini AI (async-safe: uses first image if available)
+        // 3. Analyze with Gemma AI (async-safe: uses first image if available)
         byte[] imageBytes = null;
         String mimeType = null;
         if (images != null && images.length > 0 && !images[0].isEmpty()) {
@@ -76,11 +76,11 @@ public class IssueService {
                 imageBytes = images[0].getBytes();
                 mimeType = images[0].getContentType();
             } catch (IOException e) {
-                log.warn("Could not read image bytes for Gemini analysis", e);
+                log.warn("Could not read image bytes for Gemma analysis", e);
             }
         }
 
-        GeminiAnalysisResponse analysis = geminiService.analyzeIssue(
+        GemmaAnalysisResponse analysis = gemmaService.analyzeIssue(
                 request.getDescription(), imageBytes, mimeType
         );
 
@@ -91,7 +91,7 @@ public class IssueService {
         issue.setAiDepartment(analysis.getRecommendedDepartment());
 
         issue = issueRepository.save(issue);
-        log.info("Issue #{} enriched with Gemini analysis (priority: {}, dept: {})",
+        log.info("Issue #{} enriched with Gemma analysis (priority: {}, dept: {})",
                 issue.getId(), analysis.getPriorityScore(), analysis.getRecommendedDepartment());
 
         return mapToResponse(issue, null);

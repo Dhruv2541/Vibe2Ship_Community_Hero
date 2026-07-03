@@ -30,7 +30,7 @@ public class IssueResponse {
     private List<String> imageUrls;
     private Integer upvoteCount;
 
-    // Gemini AI analysis
+    // Gemma AI analysis
     private IssueCategory aiCategory;
     private Integer aiPriority;
     private String aiSummary;

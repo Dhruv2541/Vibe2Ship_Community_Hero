@@ -1,7 +1,7 @@
 package com.communityhero.controller;
 
-import com.communityhero.dto.GeminiAnalysisResponse;
-import com.communityhero.service.GeminiService;
+import com.communityhero.dto.GemmaAnalysisResponse;
+import com.communityhero.service.GemmaService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -12,21 +12,21 @@ import java.io.IOException;
 import java.util.Map;
 
 /**
- * Direct endpoint for standalone Gemini AI analysis.
+ * Direct endpoint for standalone Gemma AI analysis.
  * Useful for testing the AI pipeline independently of issue creation.
  */
 @RestController
-@RequestMapping("/api/gemini")
+@RequestMapping("/api/gemma")
 @RequiredArgsConstructor
-public class GeminiController {
+public class GemmaController {
 
-    private final GeminiService geminiService;
+    private final GemmaService gemmaService;
 
     /**
-     * Analyze a civic issue description (and optional image) with Gemini AI.
+     * Analyze a civic issue description (and optional image) with Gemma AI.
      */
     @PostMapping(value = "/analyze", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<GeminiAnalysisResponse> analyze(
+    public ResponseEntity<GemmaAnalysisResponse> analyze(
             @RequestPart("description") String description,
             @RequestPart(value = "image", required = false) MultipartFile image
     ) throws IOException {
@@ -38,7 +38,7 @@ public class GeminiController {
             mimeType = image.getContentType();
         }
 
-        GeminiAnalysisResponse response = geminiService.analyzeIssue(description, imageBytes, mimeType);
+        GemmaAnalysisResponse response = gemmaService.analyzeIssue(description, imageBytes, mimeType);
         return ResponseEntity.ok(response);
     }
 
@@ -46,11 +46,11 @@ public class GeminiController {
      * Simple text-only analysis endpoint (JSON body).
      */
     @PostMapping("/analyze-text")
-    public ResponseEntity<GeminiAnalysisResponse> analyzeText(
+    public ResponseEntity<GemmaAnalysisResponse> analyzeText(
             @RequestBody Map<String, String> body
     ) {
         String description = body.getOrDefault("description", "");
-        GeminiAnalysisResponse response = geminiService.analyzeIssue(description, null, null);
+        GemmaAnalysisResponse response = gemmaService.analyzeIssue(description, null, null);
         return ResponseEntity.ok(response);
     }
 }

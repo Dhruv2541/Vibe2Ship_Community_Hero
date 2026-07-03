@@ -15,13 +15,12 @@
     <artifactId>community-hero-backend</artifactId>
     <version>1.0.0-SNAPSHOT</version>
     <name>Community Hero Backend</name>
-    <description>Hyperlocal Problem Solver — Spring Boot REST API with Gemini AI Integration</description>
+    <description>Hyperlocal Problem Solver — Spring Boot REST API with Gemma AI Integration</description>
 
     <properties>
         <java.version>21</java.version>
         <lombok.version>1.18.46</lombok.version>
         <google-cloud-storage.version>2.43.1</google-cloud-storage.version>
-        <google-genai.version>1.5.0</google-genai.version>
     </properties>
 
     <dependencyManagement>
@@ -67,12 +66,7 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Google Gemini AI SDK -->
-        <dependency>
-            <groupId>com.google.genai</groupId>
-            <artifactId>google-genai</artifactId>
-            <version>${google-genai.version}</version>
-        </dependency>
+
 
         <!-- Google Cloud Storage -->
         <dependency>

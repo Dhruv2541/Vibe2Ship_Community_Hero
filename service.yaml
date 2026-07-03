@@ -35,10 +35,10 @@ spec:
           env:
             - name: SPRING_PROFILES_ACTIVE
               value: cloudrun
-            - name: GEMINI_API_KEY
+            - name: NVIDIA_API_KEY
               valueFrom:
                 secretKeyRef:
-                  name: gemini-api-key
+                  name: nvidia-api-key
                   key: latest
             - name: GCS_BUCKET_NAME
               value: community-hero-uploads

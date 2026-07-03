@@ -41,7 +41,7 @@ steps:
       - 'managed'
       - '--allow-unauthenticated'
       - '--set-env-vars'
-      - 'SPRING_PROFILES_ACTIVE=cloudrun,GEMINI_API_KEY=${_GEMINI_API_KEY},GCS_BUCKET_NAME=${_GCS_BUCKET_NAME}'
+      - 'SPRING_PROFILES_ACTIVE=cloudrun,NVIDIA_API_KEY=${_NVIDIA_API_KEY},GCS_BUCKET_NAME=${_GCS_BUCKET_NAME}'
       - '--memory'
       - '1Gi'
       - '--cpu'
